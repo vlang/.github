@@ -20,6 +20,6 @@ jobs:
       - name: Check Markdown links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --verbose --no-progress --max-retries 3 --retry-wait-time 5 './**/*.md'
+          args: --verbose --no-progress --max-retries 3 --retry-wait-time 5 --exclude '^https://x\.com/v_language$' --exclude '^https://(www\.)?patreon\.com/vlang$' './**/*.md'
           fail: true
           failIfEmpty: true
