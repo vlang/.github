@@ -17,7 +17,16 @@ v fmt -w .
 v test .
 ```
 
-For compiler changes in `vlang/v`, rebuild the compiler with `v self` and verify the affected test suites pass.
+For compiler changes in `vlang/v`, rebuild the compiler (`v self` or `v -o ./vnew cmd/v`) and verify the affected test suites pass.
+
+## Performance, WASM, and Verification Checklist
+
+For compiler, runtime, WebAssembly, or performance-sensitive PRs:
+
+- **Outside-judge verification**: Validate emitted artifacts with independent tools where applicable (for example, `WebAssembly.validate` and runtime execution in Node/browser for `-b wasm`, or native toolchain/sanitizer checks for C/native codegen) alongside `v test`.
+- **Zero-alloc hot paths**: Mark allocation-free hot paths with `@[noalloc]` where supported and verify steady-state loops do not grow the heap or WASM linear memory (`memory.buffer.byteLength`).
+- **Benchmark evidence**: Include reproducible before/after numbers (command, workload, and median/p95 latency or throughput) for optimization PRs.
+- **WASM validation**: For changes touching `vlib/v/gen/wasm/` or `vlib/v/ssa/`, run `v -gc none test vlib/v/gen/wasm/` and confirm generated modules validate and execute without unexpected host imports or traps.
 
 ## Pull requests
 
